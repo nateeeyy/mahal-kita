@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Museum For Reverie 💙</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;color:white;text-align:center;background:#0d0906}
+.room{min-height:100vh;position:relative;overflow:hidden;padding:18px 12px 60px;background:linear-gradient(#17100a 0%,#2b2118 18%,#3d2d1e 58%,#24180f 58.2%,#120c07 100%)}
+.ceiling{height:54px;background:linear-gradient(#0d0906,#2b2118);border-bottom:3px solid #c9a227;margin:-18px -12px 6px}
+.chandelier{font-size:34px;filter:drop-shadow(0 0 18px #ffd977);animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.pillar{position:absolute;top:54px;bottom:0;width:34px;background:repeating-linear-gradient(90deg,#e8dcc3 0 6px,#cbbfa3 6px 12px);opacity:.9;box-shadow:inset -6px 0 10px rgba(0,0,0,.45)}
+.pillar.left{left:0}.pillar.right{right:0}
+.pillar::before,.pillar::after{content:"";position:absolute;left:-4px;right:-4px;height:22px;background:#c9a227}
+.pillar::before{top:0}.pillar::after{bottom:0}
+h1{font-style:italic;margin:8px 0 2px;font-size:1.55rem;color:#f5d67b;text-shadow:0 0 18px rgba(245,214,123,.45);position:relative;z-index:2}
+.sub{font-style:italic;opacity:.9;font-size:.82rem;margin:0 0 24px;position:relative;z-index:2}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px;max-width:500px;margin:0 auto;position:relative;z-index:2;padding:0 28px}
+.exhibit{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light{width:76px;height:58px;margin:0 auto -8px;background:radial-gradient(ellipse at top,rgba(255,224,140,.98),rgba(255,224,140,0) 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.frame{background:linear-gradient(145deg,#f5d67b,#7a5c12,#c9a227,#5c430c);padding:10px;border-radius:5px;box-shadow:0 18px 34px rgba(0,0,0,.7),inset 0 0 0 2px #ffe9a8;transition:transform .35s}
+.exhibit:active .frame{transform:scale(.97)}
+.frame img{width:100%;height:160px;object-fit:cover;display:block;border:5px solid #fff8e7}
+.label{background:linear-gradient(#fffdf4,#efe3c2);color:#24304d;display:inline-block;margin-top:11px;padding:7px 12px;border-radius:3px;font-size:.7rem;font-style:italic;box-shadow:0 5px 12px rgba(0,0,0,.45);line-height:1.35;border:1px solid #c9a227}
+.label b{color:#7f1d1d}
+.rope{max-width:440px;margin:34px auto 0;color:#c9a227;font-size:20px;letter-spacing:2px;position:relative;z-index:2}
+.carpet{max-width:340px;height:92px;margin:8px auto 0;background:linear-gradient(#991b1b,#7f1d1d);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-top:3px solid #f5d67b;box-shadow:0 18px 30px rgba(0,0,0,.6);position:relative;z-index:2}
+footer{margin-top:18px;font-style:italic;font-size:.82rem;color:#f5d67b;position:relative;z-index:2}
+.player{max-width:380px;margin:16px auto 0;background:rgba(0,0,0,.45);border:1px solid #c9a227;border-radius:14px;padding:14px;position:relative;z-index:2}
+.songTitle{color:#f5d67b;font-style:italic;font-size:.9rem;margin-bottom:10px}
+.lineRow{display:flex;align-items:center;gap:8px;font-family:Arial,sans-serif;font-size:.68rem}
+.lineRow input{flex:1;accent-color:#f5d67b}
+.controls{margin-top:10px}
+.controls button{background:none;border:none;font-size:22px;cursor:pointer;margin:0 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .45s;z-index:99;overflow-y:auto}
+.modal.open{opacity:1;pointer-events:auto}
+.card{max-width:380px;width:100%;transform:scale(.72) translateY(46px);opacity:0;transition:all .65s cubic-bezier(.2,.9,.3,1.2)}
+.modal.open .card{transform:scale(1) translateY(0);opacity:1}
+.card .frame img{height:285px}
+.plaque{background:linear-gradient(#fffdf4,#f3e8c8);color:#24304d;margin-top:16px;padding:18px 16px;border-radius:6px;text-align:left;border:
