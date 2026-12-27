@@ -6,31 +6,44 @@
 <title>Mini Museum For Reverie 💙</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;color:white;text-align:center;background:#3d2d1e}
-.room{min-height:100vh;padding:20px 14px 50px;background:linear-gradient(#5a4632,#3d2d1e 60%,#24180f)}
-.chandelier{font-size:34px}
-h1{font-style:italic;color:#f5d67b;margin:8px 0 2px}
-.sub{font-style:italic;font-size:.85rem;margin:0 0 24px}
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;max-width:500px;margin:0 auto}
-.exhibit{cursor:pointer}
-.light{width:76px;height:50px;margin:0 auto -6px;background:radial-gradient(ellipse at top,rgba(255,224,140,.95),rgba(255,224,140,0) 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
-.frame{background:linear-gradient(145deg,#f5d67b,#7a5c12,#c9a227);padding:9px;border-radius:5px;box-shadow:0 14px 28px rgba(0,0,0,.55)}
+body{margin:0;font-family:Georgia,serif;color:white;text-align:center;background:#3d2d1e;overflow-x:hidden}
+.room{min-height:100vh;padding:20px 14px 50px;position:relative;background:linear-gradient(#5a4632,#3d2d1e 60%,#24180f)}
+.dust{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dust span{position:absolute;bottom:-10px;color:#ffd977;animation:floatUp 7s linear infinite;opacity:0}
+.dust span:nth-child(1){left:12%;animation-delay:0s}.dust span:nth-child(2){left:32%;animation-delay:1.4s}.dust span:nth-child(3){left:52%;animation-delay:2.6s}.dust span:nth-child(4){left:72%;animation-delay:.8s}.dust span:nth-child(5){left:88%;animation-delay:3.4s}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
+.chandelier{font-size:36px;animation:sway 4s ease-in-out infinite;filter:drop-shadow(0 0 16px #ffd977)}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+h1{font-style:italic;color:#f5d67b;margin:8px 0 2px;animation:fadeDown 1s ease both}
+.sub{font-style:italic;font-size:.85rem;margin:0 0 24px;animation:fadeDown 1s .2s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;max-width:500px;margin:0 auto;position:relative;z-index:2}
+.exhibit{cursor:pointer;opacity:0;animation:enter .9s ease forwards}
+.exhibit:nth-child(1){animation-delay:.3s}.exhibit:nth-child(2){animation-delay:.55s}.exhibit:nth-child(3){animation-delay:.8s}.exhibit:nth-child(4){animation-delay:1.05s}
+@keyframes enter{from{opacity:0;transform:translateY(42px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.light{width:76px;height:50px;margin:0 auto -6px;background:radial-gradient(ellipse at top,rgba(255,224,140,.98),rgba(255,224,140,0) 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:flicker 2.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.75}50%{opacity:1}}
+.frame{background:linear-gradient(145deg,#f5d67b,#7a5c12,#c9a227);padding:9px;border-radius:5px;box-shadow:0 14px 28px rgba(0,0,0,.55);transition:transform .35s}
+.exhibit:active .frame{transform:scale(.94) rotate(-1deg)}
 .frame img{width:100%;height:155px;object-fit:cover;display:block;border:4px solid #fff8e7;background:#fff8e7}
 .label{background:#fff8e7;color:#24304d;display:inline-block;margin-top:10px;padding:7px 12px;border-radius:3px;font-size:.7rem;font-style:italic;border:1px solid #c9a227;line-height:1.35}
 .label b{color:#7f1d1d}
-.carpet{max-width:320px;height:80px;margin:30px auto 0;background:#991b1b;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
-footer{margin-top:16px;font-style:italic;color:#f5d67b;font-size:.85rem}
-.player{max-width:380px;margin:16px auto 0;background:rgba(0,0,0,.4);border:1px solid #c9a227;border-radius:14px;padding:14px}
+.rope{margin-top:30px;color:#c9a227;letter-spacing:2px;position:relative;z-index:2}
+.carpet{max-width:320px;height:80px;margin:8px auto 0;background:linear-gradient(#b91c1c,#7f1d1d);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);position:relative;z-index:2}
+footer{margin-top:16px;font-style:italic;color:#f5d67b;font-size:.85rem;position:relative;z-index:2}
+.player{max-width:380px;margin:16px auto 0;background:rgba(0,0,0,.4);border:1px solid #c9a227;border-radius:14px;padding:14px;position:relative;z-index:2}
 .songTitle{color:#f5d67b;font-style:italic;margin-bottom:10px}
 .lineRow{display:flex;align-items:center;gap:8px;font-family:Arial,sans-serif;font-size:.68rem}
 .lineRow input{flex:1;accent-color:#f5d67b}
 .controls button{background:none;border:none;font-size:22px;margin:8px 10px 0}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:99;padding:20px;overflow-y:auto}
-.modal.open{display:block}
-.card{max-width:380px;margin:30px auto;animation:zoom .55s ease}
-@keyframes zoom{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+.modal.open{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.card{max-width:380px;margin:26px auto;animation:zoom .65s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes zoom{from{transform:scale(.68) translateY(52px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
 .card .frame img{height:285px}
-.plaque{background:#fff8e7;color:#24304d;margin-top:16px;padding:18px 16px;border-radius:6px;text-align:left;border:1px solid #c9a227}
+.plaque{background:#fff8e7;color:#24304d;margin-top:16px;padding:18px 16px;border-radius:6px;text-align:left;border:1px solid #c9a227;animation:plaqueUp .7s .28s ease both}
+@keyframes plaqueUp{from{transform:translateY(34px);opacity:0}to{transform:translateY(0);opacity:1}}
 .plaque h2{margin:0;font-size:1rem;font-style:italic;color:#7f1d1d}
 .plaque .meta{font-size:.66rem;font-family:Arial,sans-serif;text-transform:uppercase;opacity:.7;margin:5px 0 12px}
 .plaque p{margin:0;font-style:italic;font-size:.9rem;line-height:1.62}
@@ -39,6 +52,7 @@ footer{margin-top:16px;font-style:italic;color:#f5d67b;font-size:.85rem}
 </head>
 <body>
 <div class="room">
+<div class="dust"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
 <div class="chandelier">✨🕯️✨</div>
 <h1>🏛️ Mini Museum</h1>
 <p class="sub">the reverie collection, tap an exhibit beh 👆</p>
@@ -48,7 +62,7 @@ footer{margin-top:16px;font-style:italic;color:#f5d67b;font-size:.85rem}
 <div class="exhibit" onclick="openExhibit(2)"><div class="light"></div><div class="frame"><img src="pic3.jpg"></div><div class="label"><b>Exhibit 03</b><br>Your Kakampi</div></div>
 <div class="exhibit" onclick="openExhibit(3)"><div class="light"></div><div class="frame"><img src="pic4.jpg"></div><div class="label"><b>Exhibit 04</b><br>Proud Of You</div></div>
 </div>
-<div class="carpet"></div>
+<div class="rope">●〰️〰️〰️●〰️〰️〰️●</div><div class="carpet"></div>
 <footer>ikaw pinaka magandang exhibit dito, rev 💙</footer>
 <div class="player">
 <div class="songTitle">♪ Anyone — Justin Bieber</div>
