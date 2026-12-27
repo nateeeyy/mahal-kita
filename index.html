@@ -6,37 +6,80 @@
 <title>Mini Museum For Reverie 💙</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;color:white;text-align:center;background:#0d0906}
-.room{min-height:100vh;position:relative;overflow:hidden;padding:18px 12px 60px;background:linear-gradient(#17100a 0%,#2b2118 18%,#3d2d1e 58%,#24180f 58.2%,#120c07 100%)}
-.ceiling{height:54px;background:linear-gradient(#0d0906,#2b2118);border-bottom:3px solid #c9a227;margin:-18px -12px 6px}
-.chandelier{font-size:34px;filter:drop-shadow(0 0 18px #ffd977);animation:sway 4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.pillar{position:absolute;top:54px;bottom:0;width:34px;background:repeating-linear-gradient(90deg,#e8dcc3 0 6px,#cbbfa3 6px 12px);opacity:.9;box-shadow:inset -6px 0 10px rgba(0,0,0,.45)}
-.pillar.left{left:0}.pillar.right{right:0}
-.pillar::before,.pillar::after{content:"";position:absolute;left:-4px;right:-4px;height:22px;background:#c9a227}
-.pillar::before{top:0}.pillar::after{bottom:0}
-h1{font-style:italic;margin:8px 0 2px;font-size:1.55rem;color:#f5d67b;text-shadow:0 0 18px rgba(245,214,123,.45);position:relative;z-index:2}
-.sub{font-style:italic;opacity:.9;font-size:.82rem;margin:0 0 24px;position:relative;z-index:2}
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px;max-width:500px;margin:0 auto;position:relative;z-index:2;padding:0 28px}
-.exhibit{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.light{width:76px;height:58px;margin:0 auto -8px;background:radial-gradient(ellipse at top,rgba(255,224,140,.98),rgba(255,224,140,0) 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
-.frame{background:linear-gradient(145deg,#f5d67b,#7a5c12,#c9a227,#5c430c);padding:10px;border-radius:5px;box-shadow:0 18px 34px rgba(0,0,0,.7),inset 0 0 0 2px #ffe9a8;transition:transform .35s}
-.exhibit:active .frame{transform:scale(.97)}
-.frame img{width:100%;height:160px;object-fit:cover;display:block;border:5px solid #fff8e7}
-.label{background:linear-gradient(#fffdf4,#efe3c2);color:#24304d;display:inline-block;margin-top:11px;padding:7px 12px;border-radius:3px;font-size:.7rem;font-style:italic;box-shadow:0 5px 12px rgba(0,0,0,.45);line-height:1.35;border:1px solid #c9a227}
+body{margin:0;font-family:Georgia,serif;color:white;text-align:center;background:#3d2d1e}
+.room{min-height:100vh;padding:20px 14px 50px;background:linear-gradient(#5a4632,#3d2d1e 60%,#24180f)}
+.chandelier{font-size:34px}
+h1{font-style:italic;color:#f5d67b;margin:8px 0 2px}
+.sub{font-style:italic;font-size:.85rem;margin:0 0 24px}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;max-width:500px;margin:0 auto}
+.exhibit{cursor:pointer}
+.light{width:76px;height:50px;margin:0 auto -6px;background:radial-gradient(ellipse at top,rgba(255,224,140,.95),rgba(255,224,140,0) 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.frame{background:linear-gradient(145deg,#f5d67b,#7a5c12,#c9a227);padding:9px;border-radius:5px;box-shadow:0 14px 28px rgba(0,0,0,.55)}
+.frame img{width:100%;height:155px;object-fit:cover;display:block;border:4px solid #fff8e7;background:#fff8e7}
+.label{background:#fff8e7;color:#24304d;display:inline-block;margin-top:10px;padding:7px 12px;border-radius:3px;font-size:.7rem;font-style:italic;border:1px solid #c9a227;line-height:1.35}
 .label b{color:#7f1d1d}
-.rope{max-width:440px;margin:34px auto 0;color:#c9a227;font-size:20px;letter-spacing:2px;position:relative;z-index:2}
-.carpet{max-width:340px;height:92px;margin:8px auto 0;background:linear-gradient(#991b1b,#7f1d1d);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-top:3px solid #f5d67b;box-shadow:0 18px 30px rgba(0,0,0,.6);position:relative;z-index:2}
-footer{margin-top:18px;font-style:italic;font-size:.82rem;color:#f5d67b;position:relative;z-index:2}
-.player{max-width:380px;margin:16px auto 0;background:rgba(0,0,0,.45);border:1px solid #c9a227;border-radius:14px;padding:14px;position:relative;z-index:2}
-.songTitle{color:#f5d67b;font-style:italic;font-size:.9rem;margin-bottom:10px}
+.carpet{max-width:320px;height:80px;margin:30px auto 0;background:#991b1b;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+footer{margin-top:16px;font-style:italic;color:#f5d67b;font-size:.85rem}
+.player{max-width:380px;margin:16px auto 0;background:rgba(0,0,0,.4);border:1px solid #c9a227;border-radius:14px;padding:14px}
+.songTitle{color:#f5d67b;font-style:italic;margin-bottom:10px}
 .lineRow{display:flex;align-items:center;gap:8px;font-family:Arial,sans-serif;font-size:.68rem}
 .lineRow input{flex:1;accent-color:#f5d67b}
-.controls{margin-top:10px}
-.controls button{background:none;border:none;font-size:22px;cursor:pointer;margin:0 10px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .45s;z-index:99;overflow-y:auto}
-.modal.open{opacity:1;pointer-events:auto}
-.card{max-width:380px;width:100%;transform:scale(.72) translateY(46px);opacity:0;transition:all .65s cubic-bezier(.2,.9,.3,1.2)}
-.modal.open .card{transform:scale(1) translateY(0);opacity:1}
+.controls button{background:none;border:none;font-size:22px;margin:8px 10px 0}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:99;padding:20px;overflow-y:auto}
+.modal.open{display:block}
+.card{max-width:380px;margin:30px auto;animation:zoom .55s ease}
+@keyframes zoom{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
 .card .frame img{height:285px}
-.plaque{background:linear-gradient(#fffdf4,#f3e8c8);color:#24304d;margin-top:16px;padding:18px 16px;border-radius:6px;text-align:left;border:
+.plaque{background:#fff8e7;color:#24304d;margin-top:16px;padding:18px 16px;border-radius:6px;text-align:left;border:1px solid #c9a227}
+.plaque h2{margin:0;font-size:1rem;font-style:italic;color:#7f1d1d}
+.plaque .meta{font-size:.66rem;font-family:Arial,sans-serif;text-transform:uppercase;opacity:.7;margin:5px 0 12px}
+.plaque p{margin:0;font-style:italic;font-size:.9rem;line-height:1.62}
+.close{margin-top:16px;color:#f5d67b;font-size:.75rem;font-style:italic}
+</style>
+</head>
+<body>
+<div class="room">
+<div class="chandelier">✨🕯️✨</div>
+<h1>🏛️ Mini Museum</h1>
+<p class="sub">the reverie collection, tap an exhibit beh 👆</p>
+<div class="wall">
+<div class="exhibit" onclick="openExhibit(0)"><div class="light"></div><div class="frame"><img src="pic1.jpg"></div><div class="label"><b>Exhibit 01</b><br>The Girl In The Frame</div></div>
+<div class="exhibit" onclick="openExhibit(1)"><div class="light"></div><div class="frame"><img src="pic2.jpg"></div><div class="label"><b>Exhibit 02</b><br>Her Kind Heart</div></div>
+<div class="exhibit" onclick="openExhibit(2)"><div class="light"></div><div class="frame"><img src="pic3.jpg"></div><div class="label"><b>Exhibit 03</b><br>Your Kakampi</div></div>
+<div class="exhibit" onclick="openExhibit(3)"><div class="light"></div><div class="frame"><img src="pic4.jpg"></div><div class="label"><b>Exhibit 04</b><br>Proud Of You</div></div>
+</div>
+<div class="carpet"></div>
+<footer>ikaw pinaka magandang exhibit dito, rev 💙</footer>
+<div class="player">
+<div class="songTitle">♪ Anyone — Justin Bieber</div>
+<div class="lineRow"><span id="current">0:00</span><input type="range" id="progress" value="0" min="0" max="100"><span id="duration">0:00</span></div>
+<div class="controls"><button onclick="restartSong()">⏮</button><button id="playBtn" onclick="toggleSong()">▶️</button><button onclick="restartSong()">⏭</button></div>
+</div>
+</div>
+
+<div class="modal" id="modal" onclick="this.classList.remove('open')">
+<div class="card"><div class="frame"><img id="modalImg"></div>
+<div class="plaque"><h2 id="modalTitle"></h2><div class="meta" id="modalMeta"></div><p id="modalText"></p></div>
+<div class="close">tap anywhere to return to the museum</div></div>
+</div>
+
+<audio id="song" preload="auto" playsinline loop><source src="song.mp4" type="audio/mp4"><source src="song.mp3" type="audio/mpeg"></audio>
+<script>
+const exhibits=[
+{img:"pic1.jpg",title:"Exhibit 01 — The Girl In The Frame",meta:"The Reverie Collection • Gallery I",text:"if this museum had a thousand paintings, i’d still look for you first, rev. it’s not because you’re perfect, it’s because my heart knows you, even in a crowded room."},
+{img:"pic2.jpg",title:"Exhibit 02 — Her Kind Heart",meta:"The Reverie Collection • Gallery II",text:"this one’s for you po, for the heart that keeps worrying if she’s disappointing. a bad heart wouldn’t worry like that, rev. a kind heart would, and that’s you."},
+{img:"pic3.jpg",title:"Exhibit 03 — Your Kakampi",meta:"The Reverie Collection • Gallery III",text:"i’m not gonna judge you for your past po, i already told you that. i’m just here, i’ll listen lang, kahit paulit-ulit mo pa ikwento. kakampi mo ’ko, hindi kalaban."},
+{img:"pic4.jpg",title:"Exhibit 04 — Proud Of You",meta:"The Reverie Collection • Gallery IV",text:"i’m proud of you po, sa lahat. kahit sa mga araw na feeling mo wala kang nagawa, proud pa rin ako. kasi you’re still trying, and i see that."}
+];
+function openExhibit(i){const e=exhibits[i];document.getElementById("modalImg").src=e.img;document.getElementById("modalTitle").innerText=e.title;document.getElementById("modalMeta").innerText=e.meta;document.getElementById("modalText").innerText=e.text;document.getElementById("modal").classList.add("open");startSong()}
+const song=document.getElementById("song"),progress=document.getElementById("progress"),current=document.getElementById("current"),duration=document.getElementById("duration"),playBtn=document.getElementById("playBtn");
+function fmt(s){if(!isFinite(s))return"0:00";s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function startSong(){if(song.paused)song.play().catch(()=>{});playBtn.innerText="⏸️"}
+function toggleSong(){if(song.paused){startSong()}else{song.pause();playBtn.innerText="▶️"}}
+function restartSong(){song.currentTime=0;startSong()}
+song.addEventListener("loadedmetadata",()=>duration.innerText=fmt(song.duration));
+song.addEventListener("timeupdate",()=>{current.innerText=fmt(song.currentTime);if(song.duration)progress.value=(song.currentTime/song.duration)*100});
+progress.addEventListener("input",()=>{if(song.duration)song.currentTime=(progress.value/100)*song.duration});
+</script>
+</body>
+</html>
